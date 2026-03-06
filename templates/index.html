@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Iris Flower Species Classifier using Logistic Regression. Enter flower measurements to predict the species with confidence scores.">
+    <title>Iris Logistic Regression — AI Flower Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="hero" id="hero-section">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Logistic Regression
+            </div>
+            <h1 class="hero-title">Iris Species<br><span class="gradient-text">Predictor</span></h1>
+            <p class="hero-subtitle">Enter flower measurements and let our Logistic Regression model identify the species with probabilistic confidence.</p>
+        </header>
+
+        <!-- Main Card -->
+        <main class="glass-card" id="prediction-card">
+            <div class="card-header">
+                <div class="card-icon">🌺</div>
+                <div>
+                    <h2 class="card-title">Flower Measurements</h2>
+                    <p class="card-desc">All values in centimeters (cm)</p>
+                </div>
+            </div>
+
+            <form id="prediction-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="sepal_length">Sepal Length</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="sepal_length" name="sepal_length"
+                                   placeholder="e.g. 5.1" step="0.1" min="0" max="10" required>
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sepal_width">Sepal Width</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="sepal_width" name="sepal_width"
+                                   placeholder="e.g. 3.5" step="0.1" min="0" max="10" required>
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="petal_length">Petal Length</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="petal_length" name="petal_length"
+                                   placeholder="e.g. 1.4" step="0.1" min="0" max="10" required>
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="petal_width">Petal Width</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="petal_width" name="petal_width"
+                                   placeholder="e.g. 0.2" step="0.1" min="0" max="10" required>
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="predict-btn" id="predict-btn">
+                    <span class="btn-text">Predict Species</span>
+                    <span class="btn-loader" id="btn-loader"></span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Result Section -->
+            <div class="result-section hidden" id="result-section">
+                <div class="result-divider"></div>
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji">🌸</div>
+                    <h3 class="result-species" id="result-species">Iris-setosa</h3>
+                    <p class="result-description" id="result-description">Description will appear here.</p>
+                    <div class="confidence-bar-wrapper">
+                        <div class="confidence-label">Confidence</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="confidence-value" id="confidence-value">0%</div>
+                    </div>
+                    <div class="result-badge" id="result-badge">
+                        <span class="result-badge-dot" id="result-badge-dot"></span>
+                        Predicted by Logistic Regression
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-section hidden" id="error-section">
+                <div class="result-divider"></div>
+                <div class="error-card">
+                    <span>⚠️</span>
+                    <p id="error-message">Something went wrong.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" id="footer">
+            <p>Built with <span class="heart">♥</span> using Flask & scikit-learn</p>
+            <p class="footer-sub">Logistic Regression Iris Classifier • Machine Learning Demo</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,15 +1,18 @@
 // --- DOM Elements ---
 const form = document.getElementById("prediction-form");
 const predictBtn = document.getElementById("predict-btn");
+const btnText = document.querySelector(".btn-text");
+const btnSpinner = document.getElementById("btn-spinner");
+
 const resultSection = document.getElementById("result-section");
-const errorSection = document.getElementById("error-section");
 const resultEmoji = document.getElementById("result-emoji");
 const resultSpecies = document.getElementById("result-species");
 const resultDescription = document.getElementById("result-description");
-const resultBadgeDot = document.getElementById("result-badge-dot");
-const errorMessage = document.getElementById("error-message");
 const confidenceFill = document.getElementById("confidence-fill");
 const confidenceValue = document.getElementById("confidence-value");
+
+const errorSection = document.getElementById("error-section");
+const errorMessage = document.getElementById("error-message");
 
 // --- Form Submit ---
 form.addEventListener("submit", async (e) => {
@@ -24,8 +27,10 @@ form.addEventListener("submit", async (e) => {
     };
 
     // UI: loading state
-    predictBtn.classList.add("loading");
+    btnText.classList.add("hidden");
+    btnSpinner.classList.remove("hidden");
     predictBtn.disabled = true;
+    
     resultSection.classList.add("hidden");
     errorSection.classList.add("hidden");
 
@@ -39,18 +44,23 @@ form.addEventListener("submit", async (e) => {
         const data = await res.json();
 
         if (data.success) {
+            // Update UI with response data
             resultEmoji.textContent = data.emoji;
             resultSpecies.textContent = data.species;
+            
+            // Optionally apply the backend color to the species text and progress bar
             resultSpecies.style.color = data.color;
+            confidenceFill.style.backgroundColor = data.color;
+            
             resultDescription.textContent = data.description;
-            resultBadgeDot.style.background = data.color;
 
-            // Animate confidence bar
+            // Reset animation
             confidenceFill.style.width = "0%";
             confidenceValue.textContent = "0%";
+            
             resultSection.classList.remove("hidden");
 
-            // Trigger confidence animation after a brief delay
+            // Trigger progress bar animation
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     confidenceFill.style.width = data.confidence + "%";
@@ -62,10 +72,12 @@ form.addEventListener("submit", async (e) => {
             errorSection.classList.remove("hidden");
         }
     } catch (err) {
-        errorMessage.textContent = "Network error. Please try again.";
+        errorMessage.textContent = "Network error. Please make sure the server is running.";
         errorSection.classList.remove("hidden");
     } finally {
-        predictBtn.classList.remove("loading");
+        // UI: remove loading state
+        btnSpinner.classList.add("hidden");
+        btnText.classList.remove("hidden");
         predictBtn.disabled = false;
     }
 });
